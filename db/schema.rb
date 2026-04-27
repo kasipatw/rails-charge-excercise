@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_24_065640) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_27_075337) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -54,13 +54,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_24_065640) do
     t.string "charge_currency", limit: 3, null: false
     t.datetime "created_at", null: false
     t.string "pkey"
-    t.string "skey"
+    t.string "skey", null: false
     t.integer "status", default: 0, null: false
     t.string "sub_merchant_id"
     t.datetime "updated_at", null: false
     t.index ["status"], name: "index_charges_on_status"
   end
 
+  create_table "csv_files", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "file_name", null: false
+    t.integer "status", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "transactions", force: :cascade do |t|
+    t.json "api_charge_resp"
+    t.json "api_token_resp"
+    t.bigint "charge_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "status", default: 0, null: false
+    t.string "token"
+    t.datetime "updated_at", null: false
+    t.index ["charge_id"], name: "index_transactions_on_charge_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "transactions", "charges"
 end
