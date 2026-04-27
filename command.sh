@@ -1,0 +1,1 @@
+rails generate model Charge skey:string card_name:string
