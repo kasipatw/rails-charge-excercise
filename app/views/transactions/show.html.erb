@@ -1,0 +1,14 @@
+<h1>Transaction #<%= @transaction.id %></h1>
+<dl>
+  <dt>Status</dt>  <dd><%= @transaction.status %></dd>
+  <dt>Token</dt>   <dd><%= @transaction.token %></dd>
+  <dt>Created</dt> <dd><%= @transaction.created_at %></dd>
+</dl>
+
+<h3>Token API Response</h3>
+<pre><%= JSON.pretty_generate(@transaction.api_token_resp || {}) %></pre>
+
+<h3>Charge API Response</h3>
+<pre><%= JSON.pretty_generate(@transaction.api_charge_resp || {}) %></pre>
+
+<p><%= link_to "Back", [@csv_file, @charge] %></p>

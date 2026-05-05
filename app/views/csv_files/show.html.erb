@@ -1,0 +1,30 @@
+<h1><%= @csv_file.file_name %></h1>
+<p>Status: <%= @csv_file.status %></p>
+<p>Uploaded: <%= @csv_file.created_at %></p>
+
+<h2>Charges (<%= @charges.size %>)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Amount</th>
+      <th>Currency</th>
+      <th>Card</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @charges.each do |c| %>
+      <tr>
+        <td><%= c.id %></td>
+        <td><%= c.charge_amount %></td>
+        <td><%= c.charge_currency %></td>
+        <td><%= c.card_name %></td>
+        <td><%= c.status %></td>
+        <td><%= link_to "View", [@csv_file, c] %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<p><%= link_to "Back", csv_files_path %></p>

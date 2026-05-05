@@ -1,0 +1,26 @@
+<h1>CSV Files</h1>
+<p><%= link_to "Upload CSV", new_csv_file_path %></p>
+<% if notice %><p><%= notice %></p><% end %>
+
+<table>
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Status</th>
+      <th>Charges</th>
+      <th>Uploaded</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @csv_files.each do |f| %>
+      <tr>
+        <td><%= f.file_name %></td>
+        <td><%= f.status %></td>
+        <td><%= f.charges.size %></td>
+        <td><%= f.created_at %></td>
+        <td><%= link_to "View", f %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,13 @@
+<h1>Upload CSV</h1>
+<%= form_with model: @csv_file do |form| %>
+  <% if @csv_file.errors.any? %>
+    <ul>
+      <% @csv_file.errors.full_messages.each do |m| %>
+        <li><%= m %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div><%= form.file_field :raw_file, accept: ".csv", required: true %></div>
+  <div><%= form.submit "Upload" %></div>
+<% end %>
+<p><%= link_to "Back", csv_files_path %></p>
