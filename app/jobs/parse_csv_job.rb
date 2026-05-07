@@ -30,7 +30,7 @@ class ParseCsvJob < ApplicationJob
     end
 
     csv_file.update!(status: :parsed)
-    charge_ids.each { |id| ProcessChargeJob.perform_later(id) }
+    charge_ids.each { |id| TokenizeChargeJob.perform_later(id) }
   rescue => e
     csv_file&.update!(status: :failed)
     raise
